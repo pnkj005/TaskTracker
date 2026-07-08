@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Field Ledger — Monthly Task Tracker</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="masthead-left">
+      <p class="wordmark">Field Ledger · Personal Task Log</p>
+      <div class="month-row">
+        <h1 class="month-title" id="monthTitle">Month Year</h1>
+        <div class="month-nav">
+          <button class="nav-btn" id="prevMonth" title="Previous month" aria-label="Previous month">‹</button>
+          <button class="nav-btn today-btn" id="gotoToday">Today</button>
+          <button class="nav-btn" id="nextMonth" title="Next month" aria-label="Next month">›</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stat">
+      <p class="label">Month complete</p>
+      <p class="value" id="heroPct">0<sup>%</sup></p>
+    </div>
+  </header>
+
+  <form class="add-row" id="addForm">
+    <input type="text" id="taskInput" placeholder="Add a task to track this month… e.g. Drink 2L water" maxlength="60" autocomplete="off" />
+    <button class="add-btn" type="submit">Add task</button>
+  </form>
+
+  <div class="ledger-wrap">
+    <div class="ledger-scroll">
+      <table class="ledger" id="ledgerTable">
+        <thead>
+          <tr id="dowRow"></tr>
+          <tr id="dayRow"></tr>
+        </thead>
+        <tbody id="ledgerBody"></tbody>
+      </table>
+    </div>
+    <div class="empty-ledger" id="emptyState" style="display:none">
+      <p class="big">The ledger is blank.</p>
+      <p>Add your first task above to start marking off the days.</p>
+    </div>
+  </div>
+
+  <div class="analytics">
+    <div class="panel">
+      <h2>Daily completion — this month</h2>
+      <div id="chartHost"></div>
+    </div>
+    <div class="panel">
+      <h2>Streak &amp; totals</h2>
+      <div class="stat-tiles">
+        <div class="stat-tile">
+          <span class="stat-label">Current streak</span>
+          <span class="stat-value" id="statStreak"><span class="flame">●</span> 0 days</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Best day this month</span>
+          <span class="stat-value accent-value" id="statBest">—</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Tasks ticked</span>
+          <span class="stat-value" id="statTicks">0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Tasks tracked</span>
+          <span class="stat-value" id="statTasks">0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="theme-toggle" id="themeToggle">◐ Theme</button>
+<script src="script.js"></script>
+</body>
+</html>
